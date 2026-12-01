@@ -19,7 +19,7 @@ Nous souhaitons donc mettre en place une **base de données centralisée, fiable
 ## 2. Règles métier à respecter
 
 ### 2.1. Jeux, joueurs et équipes
-- **Jeux :** Chaque jeu géré sur la plateforme possède un nom unique, un éditeur et un **format d'équipe** (le nombre exact de joueurs titulaires requis pour participer, par exemple 1 pour un jeu solo, 3 pour *Rocket League*, 5 pour *Valorant* ou *League of Legends*). On a donc un 
+- **Jeux :** Chaque jeu géré sur la plateforme possède un nom unique, un éditeur et un **format d'équipe** (le nombre exact de joueurs titulaires requis pour participer, par exemple 1 pour un jeu solo, 3 pour *Rocket League*, 5 pour *Valorant* ou *League of Legends*). 
 - **Joueurs :** Un joueur s'inscrit avec un pseudo unique, une adresse e-mail unique, son pays et sa date d'inscription. Un joueur peut être banni définitivement de la plateforme en cas de comportement grave.
 - **Équipes :** Une équipe possède un nom unique, un tag court unique (6 caractères maximum), une date de création et un **capitaine** désigné parmi les joueurs.
 - **Appartenance et transferts :**

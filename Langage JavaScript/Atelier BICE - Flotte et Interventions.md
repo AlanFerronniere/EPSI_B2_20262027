@@ -415,7 +415,7 @@ export interface VehiculeDto {
   categorie: CategorieVehicule;
   compteurHoraire: number;
   dateMiseEnService: string;
-  dateDerniereRevision: string;
+  dateDerniereRevision?: string | null;
   dateProchaineRevision: string;
   statut: StatutVehicule;
   motifReforme?: string | null;
