@@ -167,6 +167,46 @@ export default class Point {
 }
 ```
 
+### Exemple : L'interface `IForme` et la classe abstraite `Polygone`
+
+```typescript
+// src/assets/IForme.ts
+export default interface IForme {
+    calculerPerimetre(): number;
+    calculerAire(): number;
+}
+```
+
+```typescript
+// src/assets/polygone.ts
+import Point from "./point";
+import type IForme from "./IForme";
+
+export default abstract class Polygone implements IForme {
+    public points: Point[];
+
+    constructor(points: Point[]) {
+        if (points.length < 3) {
+            throw new Error(`Un polygone nécessite au moins 3 points.`);
+        }
+        this.points = points.slice();
+    }
+
+    // Implémentation concrète partagée issue de l'interface IForme
+    public calculerPerimetre(): number {
+        let perimetre = 0;
+        for (let i = 0; i < this.points.length - 1; i++) {
+            perimetre += this.points[i].calculerDistance(this.points[i + 1]);
+        }
+        perimetre += this.points[this.points.length - 1].calculerDistance(this.points[0]);
+        return perimetre;
+    }
+
+    // Méthode abstraite imposée aux classes filles (Triangle, Quadrilatere...)
+    public abstract calculerAire(): number;
+}
+```
+
 ### Exemple : L'héritage avec `Triangle extends Polygone`
 
 ```typescript
@@ -176,12 +216,11 @@ import Polygone from "./polygone";
 
 export default class Triangle extends Polygone {
     constructor(p1: Point, p2: Point, p3: Point) {
-        // En TS, 'super' remplace le vieux 'Polygone.call(this, [p1, p2, p3])'
         super([p1, p2, p3]);
     }
 
-    // Calcul d'aire par la Formule de Héron
-    calculerAire(): number {
+    // Implémentation obligatoire de la méthode abstraite calculerAire()
+    public calculerAire(): number {
         const [p1, p2, p3] = this.points;
         const a = p1.calculerDistance(p2);
         const b = p2.calculerDistance(p3);
